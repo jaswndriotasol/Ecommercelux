@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\CustomerAddress;
 use App\Models\Order;
+use App\Models\CartItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class CustomerAccountController extends Controller
 {
@@ -15,7 +17,24 @@ class CustomerAccountController extends Controller
         $customer = Auth::guard('customer')->user();
         $recentOrders = Order::where('customer_id', $customer->id)->latest()->take(3)->get();
         $addresses = $customer->addresses;
-        return view('frontend.customer.account_single', compact('customer', 'recentOrders', 'addresses'));
+        $totalOrders = Order::where('customer_id', $customer->id)->count();
+        
+        try {
+            $cartCount = DB::table('cart_items')
+                ->join('carts', 'carts.id', '=', 'cart_items.cart_id')
+                ->where('carts.customer_id', $customer->id)
+                ->count();
+        } catch (\Exception $e) {
+            $cartCount = 0;
+        }
+
+        try {
+            $wishlistCount = DB::table('wishlists')->where('customer_id', $customer->id)->count();
+        } catch (\Exception $e) {
+            $wishlistCount = 0;
+        }
+
+        return view('frontend.customer.account_single', compact('customer', 'recentOrders', 'addresses', 'totalOrders', 'cartCount', 'wishlistCount'));
     }
 
     public function profile()

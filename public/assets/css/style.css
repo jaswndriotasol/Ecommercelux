@@ -4,19 +4,24 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    --color-primary:   #292b2c;
-    --color-secondary: #666666;
-    --color-accent:    #e8353b;
+    --color-primary:   #111111;
+    --color-secondary: #555555;
+    --color-accent:    #e71318;
+    --color-gold:      #e71318;
     --color-white:     #ffffff;
-    --color-light-bg:  #f8f8f8;
-    --color-border:    #e5e5e5;
+    --color-light-bg:  #F5F5F2;
+    --color-border:    #E8E8E4;
     --container-max:        1500px;
     --header-height:        70px;
     --announcement-height:  40px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
-    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.14);
+}
+
+body {
+    background: var(--color-light-bg);
 }
 
 html { scroll-behavior: smooth; }

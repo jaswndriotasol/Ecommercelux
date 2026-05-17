@@ -40,4 +40,14 @@ class Order extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
+    public function tracking()
+    {
+        return $this->hasOne(\App\Models\OrderTracking::class);
+    }
+
+    public function cjOrder()
+    {
+        return $this->hasOne(\App\Models\CjOrder::class);
+    }
 }

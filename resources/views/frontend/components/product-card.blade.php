@@ -1,10 +1,27 @@
+@php
+    $imgUrl = str_starts_with($product->main_image ?? '', 'http')
+        ? $product->main_image
+        : asset('assets/images/products/' . ($product->main_image ?? '1.jpg'));
+
+    // If this product is linked to a CJ product, prefer CJ sell price and show variants
+    $cj = $product->cj ?? null;
+    $cjPrice = $cj->sell_price ?? null;
+    $variants = collect(optional($cj)->variants ?? []);
+    $sizes = $variants->pluck('size')->filter()->unique()->values();
+    $colors = $variants->pluck('color')->filter()->unique()->values();
+
+    $sellPrice = $product->discount_price ?? ($cjPrice ?? $product->price);
+@endphp
+
 <a href="{{ route('products.show', $product->slug) }}" class="product-card-premium reveal">
 
     {{-- Image --}}
     <div class="pcp-img-wrap">
-        <img src="{{ asset('assets/images/products/' . ($product->main_image ?? '1.jpg')) }}"
+        <img src="{{ $imgUrl }}"
              alt="{{ $product->name }}"
-             class="pcp-img">
+             class="pcp-img"
+             loading="lazy"
+             onerror="this.src='https://placehold.co/400x500/f5f5f5/999?text=No+Image'">
 
         {{-- Badges --}}
         @if($product->discount_price)
@@ -24,8 +41,8 @@
         <button class="wl-toggle-btn pcp-wishlist"
             data-id="{{ $product->id }}"
             data-name="{{ $product->name }}"
-            data-price="₹{{ number_format($product->discount_price ?? $product->price) }}"
-            data-image="{{ asset('assets/images/products/' . ($product->main_image ?? '1.jpg')) }}"
+            data-price="₹{{ number_format($sellPrice) }}"
+            data-image="{{ $imgUrl }}"
             data-url="{{ route('products.show', $product->slug) }}"
             data-category="{{ $product->category->name ?? '' }}"
             title="Add to Wishlist">
@@ -36,15 +53,31 @@
     {{-- Info --}}
     <div class="pcp-body">
         <p class="pcp-category">{{ $product->category->name ?? 'Collection' }}</p>
-        <h3 class="pcp-name">{{ $product->name }}</h3>
+        <h3 class="pcp-name">{{ Str::limit($product->name, 45) }}</h3>
         <div class="pcp-price">
             @if($product->discount_price)
                 <span class="pcp-old">₹{{ number_format($product->price) }}</span>
                 <span class="pcp-new">₹{{ number_format($product->discount_price) }}</span>
             @else
-                <span class="pcp-new">₹{{ number_format($product->price) }}</span>
+                @if($cjPrice)
+                    <span class="pcp-new">₹{{ number_format($cjPrice) }}</span>
+                    <small style="color:#888;margin-left:6px;font-weight:600;font-size:11px">via CJ</small>
+                @else
+                    <span class="pcp-new">₹{{ number_format($product->price) }}</span>
+                @endif
             @endif
         </div>
+
+        @if($sizes->count())
+        <div class="pcp-variants" style="margin-top:8px">
+            @foreach($sizes->slice(0,5) as $s)
+                <span class="pcp-variant">{{ $s }}</span>
+            @endforeach
+            @if($sizes->count() > 5)
+                <span class="pcp-variant">+{{ $sizes->count() - 5 }}</span>
+            @endif
+        </div>
+        @endif
     </div>
 
 </a>

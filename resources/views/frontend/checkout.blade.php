@@ -145,7 +145,7 @@
                     <button id="co-pay-btn" class="co-pay-btn" onclick="initiatePayment()">
                         <i class="fas fa-lock mr-2"></i>
                         <span id="co-pay-btn-text">Pay Now</span>
-                    </button>
+                    </button>\n\n {{-- Stripe International --}}\n <form action="{{ route('payment.stripe.checkout') }}" method="POST" style="margin-top:10px">\n @csrf\n <button type="submit" class="co-stripe-btn">\n Pay with Card (International / USA)\n </button>\n </form>
                     <p class="co-secure-note">
                         <i class="fas fa-shield-alt mr-1"></i>
                         Secured by Razorpay · 256-bit SSL
@@ -206,6 +206,8 @@
 .co-pay-btn { width: 100%; height: 52px; background: #292b2c; color: #fff; border: none; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .co-pay-btn:hover { background: #e8353b; }
 .co-pay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.co-stripe-btn { width: 100%; height: 52px; background: #635BFF; color: #fff; border: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 2px; }
+.co-stripe-btn:hover { background: #4f46e5; }
 .co-secure-note { text-align: center; font-size: 11px; color: #aaa; margin-top: 12px; }
 
 @media (max-width: 1024px) { .co-layout { grid-template-columns: 1fr; } .co-summary { position: static; } }
@@ -365,3 +367,5 @@ async function initiatePayment() {
 }
 </script>
 @endpush
+
+

@@ -75,17 +75,20 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
-        // Block delete if products exist
         if ($category->products()->count() > 0) {
             return back()->with('error', 'Cannot delete "' . $category->name . '" — it has ' . $category->products()->count() . ' product(s). Please reassign or delete those products first.');
         }
-
-        // Delete image file
         if ($category->image && file_exists(public_path('assets/images/categories/' . $category->image))) {
             unlink(public_path('assets/images/categories/' . $category->image));
         }
-
         $category->delete();
         return back()->with('success', 'Category deleted successfully.');
+    }
+
+    public function toggleStatus(Category $category)
+    {
+        $category->update(['status' => !$category->status]);
+        $label = $category->status ? 'Active' : 'Inactive';
+        return back()->with('success', "\"{$category->name}\" marked as {$label}.");
     }
 }

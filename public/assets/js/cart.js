@@ -198,14 +198,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const isBuyNow    = e.target.closest('.pi-buy-now');
         if (!isAddToCart && !isBuyNow) return;
 
-        // Size validation
-        const selectedSize = document.querySelector('.pi-shoe-btn.active')?.dataset.size;
-        const sizeError    = document.getElementById('sizeError');
+        const sizeContainer = document.querySelector('.pi-shoe-size');
+        const selectedSize  = document.querySelector('.pi-shoe-btn.active')?.dataset.size;
+        const sizeError     = document.getElementById('sizeError');
 
-        if (!selectedSize) {
+        if (sizeContainer && !selectedSize) {
             if (sizeError) {
                 sizeError.style.display = 'block';
-                document.querySelector('.pi-shoe-size')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                sizeContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
             return;
         }

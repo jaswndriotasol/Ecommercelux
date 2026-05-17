@@ -51,7 +51,16 @@
                                         <i class="fas fa-shopping-basket text-lg"></i>
                                         <span class="font-bold">Order history</span>
                                     </div>
-                                    <span class="bg-white/20 w-5 h-5 flex items-center justify-center text-[10px] rounded-md font-bold">1</span>
+                                    <span class="bg-white/20 w-5 h-5 flex items-center justify-center text-[10px] rounded-md font-bold">{{ $totalOrders }}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="switchTab('tracking')" class="tab-btn w-full flex items-center justify-between px-5 py-4 rounded-2xl transition-all hover:bg-white/10 group" data-tab="tracking">
+                                    <div class="flex items-center space-x-4">
+                                        <i class="fas fa-truck text-lg"></i>
+                                        <span class="font-bold">Track Order</span>
+                                    </div>
+                                    <i class="fas fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-all"></i>
                                 </button>
                             </li>
                             <li>
@@ -155,22 +164,72 @@
                     <div id="tab-orders" class="tab-content hidden space-y-6">
                         <h2 class="text-xl font-bold text-gray-800">Order History</h2>
                         <div class="space-y-4">
-                            <div class="p-6 bg-[#f0f4f9] rounded-[24px] flex items-center justify-between">
+                            @forelse($recentOrders as $order)
+                            <div class="p-5 bg-[#f0f4f9] rounded-[20px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                                 <div class="flex items-center space-x-4">
-                                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm">
+                                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm flex-shrink-0">
                                         <i class="fas fa-shopping-bag"></i>
                                     </div>
                                     <div>
-                                        <p class="font-bold text-gray-800">Order #LX-5520</p>
-                                        <p class="text-xs text-gray-500">Placed on 10 May, 2026</p>
+                                        <p class="font-bold text-gray-800">#{{ $order->order_number }}</p>
+                                        <p class="text-xs text-gray-500">{{ $order->created_at->format('d M, Y') }}</p>
+                                        <span class="text-[10px] font-bold uppercase
+                                            {{ $order->order_status === 'delivered' ? 'text-green-500' : ($order->order_status === 'shipped' ? 'text-blue-500' : 'text-yellow-500') }}">
+                                            {{ ucfirst($order->order_status) }}
+                                        </span>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <p class="font-bold text-primary">₹2,499.00</p>
-                                    <span class="text-[10px] font-bold uppercase text-green-500">Delivered</span>
+                                <div class="flex items-center gap-3">
+                                    <p class="font-bold text-primary">₹{{ number_format($order->final_amount) }}</p>
+                                    <a href="{{ route('tracking') }}?order_number={{ $order->order_number }}"
+                                       class="text-xs font-bold px-4 py-2 bg-white rounded-xl text-gray-700 hover:bg-primary hover:text-white transition-all shadow-sm">
+                                        <i class="fas fa-truck mr-1"></i> Track
+                                    </a>
                                 </div>
                             </div>
+                            @empty
+                            <div class="text-center py-12">
+                                <i class="fas fa-shopping-bag text-4xl text-gray-200 mb-3 block"></i>
+                                <p class="text-gray-400">No orders yet.</p>
+                                <a href="{{ route('shop') }}" class="inline-block mt-3 text-primary font-bold text-sm hover:underline">Start Shopping →</a>
+                            </div>
+                            @endforelse
                         </div>
+                    </div>
+
+                    {{-- Tracking Tab --}}
+                    <div id="tab-tracking" class="tab-content hidden space-y-6">
+                        <h2 class="text-xl font-bold text-gray-800">Track Your Order</h2>
+                        <p class="text-sm text-gray-500">Enter your order number or click Track on any order above.</p>
+                        <form method="GET" action="{{ route('tracking') }}" class="flex gap-3">
+                            <input type="text" name="order_number" placeholder="Order Number (e.g. ORD-ABC123)"
+                                   class="flex-1 px-5 py-4 bg-[#f0f4f9] border-none rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20">
+                            <button type="submit" class="px-6 py-4 bg-primary text-white rounded-2xl text-sm font-bold hover:bg-primary/90 transition-all">
+                                <i class="fas fa-search mr-1"></i> Track
+                            </button>
+                        </form>
+                        {{-- Recent orders quick track --}}
+                        @if($recentOrders->count())
+                        <div class="space-y-3">
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Your Recent Orders</p>
+                            @foreach($recentOrders as $order)
+                            <a href="{{ route('tracking') }}?order_number={{ $order->order_number }}"
+                               class="flex items-center justify-between p-4 bg-[#f0f4f9] rounded-2xl hover:bg-primary/5 transition-all group">
+                                <div>
+                                    <p class="font-bold text-gray-800 text-sm">#{{ $order->order_number }}</p>
+                                    <p class="text-xs text-gray-400">{{ $order->created_at->format('d M Y') }}</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-bold px-3 py-1 rounded-full
+                                        {{ $order->order_status === 'delivered' ? 'bg-green-100 text-green-600' : ($order->order_status === 'shipped' ? 'bg-blue-100 text-blue-600' : 'bg-yellow-100 text-yellow-600') }}">
+                                        {{ ucfirst($order->order_status) }}
+                                    </span>
+                                    <i class="fas fa-chevron-right text-xs text-gray-300 group-hover:text-primary transition-all"></i>
+                                </div>
+                            </a>
+                            @endforeach
+                        </div>
+                        @endif
                     </div>
 
                     {{-- Address Tab --}}

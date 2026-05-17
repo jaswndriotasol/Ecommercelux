@@ -3,15 +3,15 @@
 <link rel="stylesheet" href="{{ asset('assets/css/hero-banner.css') }}">
 @endpush
 
-<section class="hero-banner" aria-label="Featured collection banner">
-
+<div class="container p-0">
+<div class="hero-banner" aria-label="Featured collection banner">
     <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
 
             {{-- SLIDE 1 --}}
             <div class="swiper-slide">
                 <div class="hero-slide-inner">
-                    <img src="https://images.unsplash.com/photo-1580813089103-119575a0a880?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                          alt="Sneaker Collection" class="hero-slide-img" loading="eager" fetchpriority="high">
                     <div class="hero-slide-overlay"></div>
                     <div class="hero-slide-content">
@@ -47,7 +47,7 @@
             {{-- SLIDE 3 --}}
             <div class="swiper-slide">
                 <div class="hero-slide-inner">
-                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    <img src="https://images.unsplash.com/photo-1580813089103-119575a0a880?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                          alt="Premium Sneakers" class="hero-slide-img" loading="lazy">
                     <div class="hero-slide-overlay"></div>
                     <div class="hero-slide-content">
@@ -65,23 +65,13 @@
         </div>
     </div>
 
-    {{-- Navigation --}}
-    <button class="hero-nav hero-nav-prev" aria-label="Previous slide">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button class="hero-nav hero-nav-next" aria-label="Next slide">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-
-    {{-- Bottom Bar: progress + bullets only --}}
+    {{-- Bottom Bar: dots only --}}
     <div class="hero-bottom-bar">
-        <div class="hero-progress-wrap">
-            <div class="hero-progress-bar"></div>
-        </div>
         <div class="hero-pagination"></div>
     </div>
 
-</section>
+</div>
+</div>
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

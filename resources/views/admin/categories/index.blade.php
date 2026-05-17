@@ -30,6 +30,7 @@
                         <th class="px-6 py-4">Name</th>
                         <th class="px-6 py-4">Slug</th>
                         <th class="px-6 py-4">Products</th>
+                        <th class="px-6 py-4">Status</th>
                         <th class="px-6 py-4 text-right">Actions</th>
                     </tr>
                 </thead>
@@ -54,6 +55,19 @@
                                 {{ $category->products_count }} Products
                             </span>
                         </td>
+                        <td class="px-6 py-4">
+                            <form action="{{ route('admin.categories.toggle-status', $category->id) }}" method="POST" class="toggle-form">
+                                @csrf
+                                <button type="submit"
+                                    id="toggle-{{ $category->id }}"
+                                    class="relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:opacity-80 cursor-pointer
+                                           {{ $category->status ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-400' }}"
+                                    title="Click to {{ $category->status ? 'deactivate' : 'activate' }}">
+                                    <span class="w-2 h-2 rounded-full {{ $category->status ? 'bg-green-500 animate-pulse' : 'bg-gray-400' }}"></span>
+                                    <span class="toggle-label">{{ $category->status ? 'Active' : 'Inactive' }}</span>
+                                </button>
+                            </form>
+                        </td>
                         <td class="px-6 py-4 text-right">
                             <div class="flex items-center justify-end gap-2">
                                 <a href="{{ route('admin.categories.edit', $category->id) }}"
@@ -74,7 +88,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-10 text-center text-gray-400 italic">No categories found.</td>
+                        <td colspan="6" class="px-6 py-10 text-center text-gray-400 italic">No categories found.</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -149,6 +163,48 @@ function confirmDelete(e, name, productCount) {
     }
     return false;
 }
+
+// AJAX toggle — no page reload
+document.querySelectorAll('.toggle-form').forEach(form => {
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn   = this.querySelector('button');
+        const dot   = btn.querySelector('span');
+        const label = btn.querySelector('.toggle-label');
+        const isActive = label.textContent.trim() === 'Active';
+
+        // Optimistic UI update
+        btn.disabled = true;
+        label.textContent = 'Saving...';
+
+        try {
+            const res = await fetch(this.action, {
+                method: 'POST',
+                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+                body: new FormData(this),
+            });
+
+            if (res.ok || res.redirected) {
+                // Toggle UI
+                if (isActive) {
+                    btn.className = btn.className.replace('bg-green-50 text-green-600', 'bg-gray-100 text-gray-400');
+                    dot.className = dot.className.replace('bg-green-500 animate-pulse', 'bg-gray-400');
+                    label.textContent = 'Inactive';
+                    btn.title = 'Click to activate';
+                } else {
+                    btn.className = btn.className.replace('bg-gray-100 text-gray-400', 'bg-green-50 text-green-600');
+                    dot.className = dot.className.replace('bg-gray-400', 'bg-green-500 animate-pulse');
+                    label.textContent = 'Active';
+                    btn.title = 'Click to deactivate';
+                }
+            }
+        } catch(err) {
+            label.textContent = isActive ? 'Active' : 'Inactive';
+        }
+
+        btn.disabled = false;
+    });
+});
 </script>
 @endpush
 @endsection

@@ -27,34 +27,6 @@
         </div>
     </div>
 
-    <!-- Size Filter -->
-    <div class="sidebar-block">
-        <h3 class="sidebar-title">SIZE</h3>
-        <div class="sidebar-content">
-            <div class="size-search-wrap">
-                <input type="text" class="size-search-input" placeholder="Search for Size">
-            </div>
-            <div class="size-grid">
-                @php
-                    $sizes = [
-                        ['val' => 'UK 6', 'count' => 33],
-                        ['val' => 'UK 7', 'count' => 30],
-                        ['val' => 'UK 8', 'count' => 26],
-                        ['val' => 'UK 9', 'count' => 29],
-                        ['val' => 'UK 10', 'count' => 29],
-                        ['val' => 'UK 11', 'count' => 27],
-                        ['val' => 'UK 12', 'count' => 6],
-                    ];
-                @endphp
-                @foreach($sizes as $size)
-                    <button class="size-filter-btn" data-size="{{ $size['val'] }}">
-                        {{ $size['val'] }} <span class="btn-count">({{ $size['count'] }})</span>
-                    </button>
-                @endforeach
-            </div>
-        </div>
-    </div>
-
     <!-- Price Filter -->
     <div class="sidebar-block">
         <h3 class="sidebar-title">PRICES</h3>

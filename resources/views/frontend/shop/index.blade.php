@@ -67,18 +67,6 @@
                     </div>
                 </div>
 
-                {{-- Size Filter --}}
-                <div class="sf-block">
-                    <button class="sf-block-title">Size <span class="sf-arrow">+</span></button>
-                    <div class="sf-block-body">
-                        <div class="sf-size-grid">
-                            @foreach(['UK 6','UK 7','UK 8','UK 9','UK 10','UK 11','UK 12'] as $size)
-                            <button class="sf-size-btn size-filter-btn" data-size="{{ $size }}">{{ $size }}</button>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-
                 {{-- Price Filter --}}
                 <div class="sf-block">
                     <button class="sf-block-title">Price <span class="sf-arrow">+</span></button>

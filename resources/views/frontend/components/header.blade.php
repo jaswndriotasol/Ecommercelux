@@ -48,20 +48,18 @@
                             <div class="mega-col">
                                 <h4 class="mega-heading">Women</h4>
                                 <ul>
+                                    <li><a href="{{ route('shop') }}?category=women-sneakers">Women Sneakers</a></li>
                                     <li><a href="{{ route('shop') }}">Dresses</a></li>
-                                    <li><a href="{{ route('shop') }}">Tops & Blouses</a></li>
-                                    <li><a href="{{ route('shop') }}">Trousers</a></li>
-                                    <li><a href="{{ route('shop') }}">Outerwear</a></li>
+                                    <li><a href="{{ route('shop') }}">Tops &amp; Blouses</a></li>
                                     <li><a href="{{ route('shop') }}">Accessories</a></li>
                                 </ul>
                             </div>
                             <div class="mega-col">
                                 <h4 class="mega-heading">Men</h4>
                                 <ul>
+                                    <li><a href="{{ route('shop') }}?category=men-sneakers">Men Sneakers</a></li>
                                     <li><a href="{{ route('shop') }}">Shirts</a></li>
-                                    <li><a href="{{ route('shop') }}">Trousers</a></li>
                                     <li><a href="{{ route('shop') }}">Jackets</a></li>
-                                    <li><a href="{{ route('shop') }}">Footwear</a></li>
                                     <li><a href="{{ route('shop') }}">Accessories</a></li>
                                 </ul>
                             </div>
@@ -85,6 +83,9 @@
                     </div>
                 </li>
 
+                <li class="nav-item {{ request()->routeIs('tracking') ? 'active' : '' }}">
+                    <a href="{{ route('tracking') }}" class="nav-link">Track Order</a>
+                </li>
                 <li class="nav-item {{ request()->routeIs('about') ? 'active' : '' }}">
                     <a href="{{ route('about') }}" class="nav-link">About</a>
                 </li>
@@ -201,3 +202,4 @@
         <li><a href="{{ route('cart') }}" class="{{ request()->routeIs('cart') ? 'active' : '' }}">Cart</a></li>
     </ul>
 </nav>
+

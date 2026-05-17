@@ -113,4 +113,12 @@ class ProductController extends Controller
         $product->delete();
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully.');
     }
+
+    public function bulkDelete(Request $request)
+    {
+        $request->validate(['ids' => 'required|array', 'ids.*' => 'integer']);
+        $count = Product::whereIn('id', $request->ids)->count();
+        Product::whereIn('id', $request->ids)->delete();
+        return back()->with('success', "{$count} products deleted successfully.");
+    }
 }

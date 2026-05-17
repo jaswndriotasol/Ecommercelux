@@ -164,7 +164,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const data = await response.json();
             
             if(data.status === 'success') {
-                console.log('OTP (Testing):', data.otp); // ONLY FOR TESTING
                 document.getElementById('displayPhone').textContent = '+91 ' + phone;
                 stepPhone.classList.add('hidden');
                 stepOtp.classList.remove('hidden');

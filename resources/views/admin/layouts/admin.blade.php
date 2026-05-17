@@ -167,6 +167,20 @@
                 <span>Coupons</span>
             </a>
 
+            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 px-3 mb-2 mt-6">CJ Dropshipping</p>
+            <a href="{{ route('admin.cj.products.index') }}" class="sidebar-link {{ Request::is('admin/cj/products*') ? 'active' : '' }}">
+                <i class="fas fa-cloud-download-alt w-5 text-sm"></i>
+                <span>CJ Products</span>
+            </a>
+            <a href="{{ route('admin.cj.orders.index') }}" class="sidebar-link {{ Request::is('admin/cj/orders*') ? 'active' : '' }}">
+                <i class="fas fa-truck w-5 text-sm"></i>
+                <span>CJ Orders</span>
+            </a>
+            <a href="{{ route('admin.cj.logs') }}" class="sidebar-link {{ Request::is('admin/cj/logs*') ? 'active' : '' }}">
+                <i class="fas fa-list-alt w-5 text-sm"></i>
+                <span>Sync Logs</span>
+            </a>
+
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 px-3 mb-2 mt-6">System</p>
             <a href="#" class="sidebar-link">
                 <i class="fas fa-cog w-5 text-sm"></i>

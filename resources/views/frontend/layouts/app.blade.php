@@ -19,7 +19,9 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#e8353b',
+                        primary: '#e71318',
+                        gold: '#C8A96B',
+                        luxury: '#111111',
                     }
                 }
             }
